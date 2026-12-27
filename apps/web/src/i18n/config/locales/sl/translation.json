@@ -5,7 +5,7 @@
     "Last update": "Zadnja posodobitev",
     "Last Update": "Zadnja Posodobitev",
     "ONLINE": "POVEZANO",
-    "STALE": "ZASTARELI PODATKI",
+    "STALE": "STARI PODATKI",
     "OFFLINE": "BREZ POVEZAVE",
     "unknown": "neznano",
     "Unknown": "Neznano",
@@ -100,7 +100,7 @@
       "info": {
         "text1": "Ta napoved je kratkoročna napoved atmosferskih trendov, veljavna do 12 ur vnaprej in do 24 ur v stabilnih razmerah.",
         "text2": "Temelji na prilagojenem algoritmu Zambretti, ki kot glavni dejavnik uporablja trende zračnega tlaka. Smer vetra, hitrost vetra in letni čas so vključeni kot sekundarni dejavniki z omejenim vplivom na končni rezultat.",
-        "text3": "Ta model je konfiguriran za slovenske vremenske vzorce in je namenjen le nakazovanju trenda ter absolutno ni natančna meteorološka napoved."
+        "text3": "Ta model je konfiguriran za slovenske vremenske vzorce in je namenjen le nakazovanju trenda ter absolutno ni mišljen kot natančna meteorološka napoved."
       }
     },
     "Current Weather Conditions": "Trenutne Vremenske Razmere",
@@ -213,7 +213,7 @@
         "Very Unsettled, Rain": "Zelo Nestabilno, Dež",
         "Fine, Possibly Showers": "Lepo, Možne Plohe",
         "Fairly Fine, Showers Likely": "Precej Lepo, Plohe Verjetne",
-        "Showery, Bright Intervals": "Plohe, Vmes Jasno",
+        "Showery, Bright Intervals": "Plohe, Vmes Sončna Obdobja",
         "Changeable, Some Rain": "Spremenljivo, Nekaj Dežja",
         "Unsettled, Rain at Times": "Nestabilno, Občasno Dež",
         "Rain at Frequent Intervals": "Pogoste Padavine",
@@ -249,7 +249,7 @@
 
       "Light Thunderstorm": "Manjša Nevihta",
       "Heavy Thunderstorm": "Močna Nevihta",
-      "Ragged Thunderstorm": "Huda Nevihta",
+      "Ragged Thunderstorm": "Neurje",
 
       "Thunderstorm With Light Drizzle": "Nevihta Z Rahlim Pršenjem",
       "Thunderstorm With Drizzle": "Nevihta S Pršenjem",

@@ -47,22 +47,6 @@ export default function AlertsCard() {
   }
 
   const alertsData = alertsQuery.data?.data;
-
-  if (!alertsData) {
-    return (
-      <Card>
-        <div className="flex flex-col w-full h-full min-h-100">
-          <h2 className="text-xl font-semibold mb-6">
-            {t("common.Weather Alerts")}
-          </h2>
-          <div className="flex flex-1 font-semibold items-center justify-center">
-            <p>{t("info.There Are Currently No Issued Weather Alerts")}</p>
-          </div>
-        </div>
-      </Card>
-    );
-  }
-
   let updateTime;
   if (alertsData.last_update_time) {
     updateTime = formatTime(alertsData.last_update_time, {
@@ -79,6 +63,29 @@ export default function AlertsCard() {
 
   const activeAlerts = alertsData.alerts.active;
   const upcomingAlerts = alertsData.alerts.upcoming;
+
+  if (activeAlerts.length == 0 && upcomingAlerts.length == 0) {
+    return (
+      <Card>
+        <div className="flex flex-col w-full h-full min-h-100">
+          <h2 className="text-xl font-semibold mb-6">
+            {t("common.Weather Alerts")}
+          </h2>
+
+          <div className="flex flex-col items-center text-center space-y-2 mb-2">
+          <p className="text-sm text-[var(--color-secondary-card-text)]">
+            {t("common.Last Update")}: {updateTime}
+          </p>
+          </div>
+
+          <div className="flex flex-1 font-semibold items-center justify-center">
+            <p>{t("info.There Are Currently No Issued Weather Alerts")}</p>
+          </div>
+        </div>
+      </Card>
+    );
+  }
+
 
   return (
     <Card>

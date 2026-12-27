@@ -209,16 +209,6 @@ export async function getAlerts(
 ) {
     try {
         const alerts = weatherService.getAlerts();
-
-        if (alerts.alerts.expired.length <= 0 &&
-            alerts.alerts.active.length <= 0 &&
-            alerts.alerts.upcoming.length <= 0
-        ) {
-            return res.status(200).json({
-                data: null
-            })
-        }
-
         const response = {
             data: alerts
         }

@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { getLatestWeather } from "../../api/weather";
 import {
+  dashOrTranslation,
   formatTime,
   getStatusBadgeProperties,
   getTimeSinceUpdateText,
@@ -248,7 +249,7 @@ export default function Dashboard() {
               />,
               <SideElement
                 parameter={t("weather.Direction")}
-                value={t(`common.directions.${windDirectionDescription}`)}
+                value={dashOrTranslation(`common.directions.${windDirectionDescription}`, windDirectionDescription, t)}
                 key={"wind_direction"}
                 hoverContent={[
                   <div className="flex flex-col">

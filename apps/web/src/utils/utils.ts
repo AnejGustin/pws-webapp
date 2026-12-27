@@ -530,7 +530,10 @@ export function getLineChartProperties(yAxisRangeStart: number | null, yAxisRang
     })
 }
 
-export function capitaliseEachWord(sentence: string) {
+export function capitaliseEachWord(sentence: string | null) {
+    if (sentence == null) {
+        return;
+    }
 
     const words = sentence.split(" ");
 
@@ -689,13 +692,13 @@ export function getMoonInfoForDisplay(currentMoonInfoData: CurrentMoonInfoFormat
     const nextSpecialMoonDaysUntil =
         currentMoonInfoData.forecast.next_special_moon.days_until;
     const nextSpecialMoonType =
-        currentMoonInfoData.forecast.next_special_moon.type ?? "-";
+        currentMoonInfoData.forecast.next_special_moon.type ?? null;
 
     const nextMoonEclipse = currentMoonInfoData.forecast.next_eclipse.date;
     const nextMoonEclipseDaysUntil =
         currentMoonInfoData.forecast.next_eclipse.days_until;
     const nextMoonEclipseType =
-        currentMoonInfoData.forecast.next_eclipse.type ?? "-";
+        currentMoonInfoData.forecast.next_eclipse.type ?? null;
     const nextMoonEclipseIsBloodMoon =
         currentMoonInfoData.forecast.next_eclipse.is_blood_moon;
 
@@ -1000,11 +1003,11 @@ export function getSunCardDisplayInfo(sunInfoData: SunInfoFormat) {
     const solarNoon = sunInfoData.sun.solar_noon;
     const nauticalTwilightBegin = sunInfoData.sun.nautical_twilight_begin;
     const nauticalTwilightEnd = sunInfoData.sun.nautical_twilight_end;
-    const sunMaxAltitude = sunInfoData.sun.sun_max_altitude ?? "-";
+    const sunMaxAltitude = sunInfoData.sun.sun_max_altitude ?? null;
     const firstLight = sunInfoData.sun.first_light;
     const lastLight = sunInfoData.sun.last_light;
 
-    const dayLength = sunInfoData.sun.day_length ?? "-";
+    const dayLength = sunInfoData.sun.day_length ?? null;
 
     const currentUvIndex = sunInfoData.uv.now.uv_index;
 
@@ -1166,4 +1169,12 @@ export function getAlertIcon(category: string) {
             return "⚠️";
         }
     }
+}
+
+export function dashOrTranslation(translation: string, value: string | number | null | undefined, t: (key: string) => string) {
+    if (value == undefined || value == null) {
+        return value
+    }
+
+    return t(translation)
 }

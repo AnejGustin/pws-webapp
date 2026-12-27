@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { capitaliseEachWord, getMoonInfoForDisplay } from "../../utils/utils";
+import { capitaliseEachWord, dashOrTranslation, getMoonInfoForDisplay } from "../../utils/utils";
 import { useState } from "react";
 import Card from "../Card/Card";
 import { RefreshCw } from "lucide-react";
@@ -140,7 +140,7 @@ export default function MoonCard() {
 
                     <SideElement
                       parameter={t("common.Type")}
-                      value={t(`common.moon.${capitaliseEachWord(nextSpecialMoonType)}`)}
+                      value={dashOrTranslation(`common.moon.${capitaliseEachWord(nextSpecialMoonType)}`, nextSpecialMoonType, t)}
                     />
                   </div>
                 </div>,
@@ -159,7 +159,7 @@ export default function MoonCard() {
 
                     <SideElement
                       parameter={t("common.Type")}
-                      value={t(`common.moon.${capitaliseEachWord(nextMoonEclipseType)}`)}
+                      value={dashOrTranslation(`common.moon.${capitaliseEachWord(nextMoonEclipseType)}`, nextMoonEclipseType, t)}
                     />
 
                     <SideElement

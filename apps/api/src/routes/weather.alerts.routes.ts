@@ -11,7 +11,7 @@ const router = Router();
  *     description: Endpoint returns expired, active and upcoming weather alerts.
  *     responses:
  *       200:
- *         description: Successfull request returns weather alerts. If no data is available, null is returned.
+ *         description: Successfull request returns weather alerts.
  *         content:
  *           application/json:
  *             schema:
@@ -19,7 +19,6 @@ const router = Router();
  *               properties:
  *                 data:
  *                   type: object
- *                   nullable: true
  *                   properties:
  *                     last_update_time:
  *                       type: integer
